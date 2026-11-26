@@ -1,34 +1,11 @@
+# Program a VU13P bitstream
 
-通过脚本下载bit文件
+Run these commands from the directory containing the Makefile. Replace the example path with your build.
 
-## 下载 bit 文件
+| Operation | Command |
+| --- | --- |
+| Program a BIT file | `make bitname=~/work/pciex16_ddr4_x4.bit` |
+| Program a BIN file | `make binname=~/work/pciex16_ddr4_x4.bin` |
+| Convert a BIT file for this board | `make bit2bin bitname=~/work/pciex16_ddr4_x4.bit` |
 
-```bash
-
-make bitname=~/work/pciex16_ddr4_x4.bit
-
-```
-
-或者 直接修改Makefile 文件里的bitname ,然后 
-
-```bash
-make
-```
-
-## 2.下载 bin 文件
-
-```bash
-make binname=~/work/pciex16_ddr4_x4.bin
-# log by masw:  vivado有时候会报错，有空再解决
-```
-
-## 3. 将bit文件转换为适合 vu13p下载的bin文件
-
-```bash
-make bit2bin bitname=~/work/pciex16_ddr4_x4.bit
-# 会在当前路径下生成一个同名的bin文件
-```
-
-
-enjoy !
-
+You can also set `bitname` in the Makefile and run `make`. Conversion writes the BIN file with the same base name in the current directory. The upstream author observed intermittent Vivado errors when programming BIN files.

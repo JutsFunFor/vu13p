@@ -1,48 +1,43 @@
+# Four-bank DDR4 over PCIe
 
-
-
-* 编译工程
-
-请确保你已经正常安装了vivado, 查看vivado路径
+Check which Vivado installation your shell will use.
 
 ```shell
 which -a vivado 
 
 ```
 
-如果没有，则需要source 一下
+If the executable is missing from your path, load the Vivado environment.
 
 ```shell
 source /opt/Xilinx/Vivado/2022.2/settings64.sh
 ```
 
-如果你像我一样使用zsh , 那只能添加路径到 ~/.zshrc
+For my zsh setup I added the Vivado binary directory to my path in `~/.zshrc`.
 ```shell
 export  PATH=/opt/Xilinx/Vivado/2022.2/bin/:$PATH
 ```
 
 
-编译工程。
+Build from this design directory.
 
 ```shell
 make
 ```
 
-如果你的机器支持多核CPU，诸如线程撕裂者，可以修改 `./compile.tcl`中 `launch_runs synth_1 -jobs 8` 的jobs的个数，比如我通常会修改为12以加快编译速度
+On a many-core machine, adjust `launch_runs synth_1 -jobs 8` in `compile.tcl`. I usually use 12 jobs on my Threadripper.
 
 
-### 02_pcie_ddr4x4
+## Design and test results
 
-* 总体结构
+* Block design
 ![](./images/pciex16_4xddr4_bram.png)
 
-* 地址分配
+* Address map
 ![](./images/pciex16_4xddr4_bram_addr.png)
 	
-* MIG OK
+* MIG calibration
 ![](./images/pciex16_4xddr4_bram_ok.png)
 
-* C OK
+* Host test result
 ![](./images/pciex16_4xddr4_bram_testOK.png)
-
-
